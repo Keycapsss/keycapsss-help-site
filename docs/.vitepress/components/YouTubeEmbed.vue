@@ -1,26 +1,24 @@
 <script setup lang="ts">
-defineProps<{ videoId: string }>();
+withDefaults(defineProps<{ videoId: string; title?: string }>(), {
+  title: "YouTube video player",
+});
 </script>
 
 <template>
-  <div class="video-container">
-    <iframe
-      :src="`https://www.youtube.com/embed/${videoId}?modestbranding=1&rel=0`"
-      title="YouTube video player"
-      frameborder="0"
-      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-    />
-  </div>
+  <iframe
+    class="youtube"
+    :src="`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`"
+    :title="title"
+    loading="lazy"
+    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+  />
 </template>
 
 <style scoped>
-.video-container {
-  aspect-ratio: 16 / 9;
-}
-
-.video-container iframe {
+.youtube {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }
 </style>
