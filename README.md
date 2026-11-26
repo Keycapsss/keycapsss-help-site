@@ -8,6 +8,6 @@ Build-Guides, Restock board and other resources.
 
 [Shop](https://keycapsss.com)
 
-[![Deploy](https://github.com/Keycapsss/keycapsss-help-site/actions/workflows/deploy.yml/badge.svg?branch=master)](https://github.com/Keycapsss/keycapsss-help-site/actions/workflows/deploy.yml)
+[![Deploy](https://github.com/Keycapsss/keycapsss-help-site/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/Keycapsss/keycapsss-help-site/actions/workflows/deploy.yml)
 
 All Vitepress related files are under `/docs`.
