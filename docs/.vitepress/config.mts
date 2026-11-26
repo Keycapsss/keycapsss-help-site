@@ -44,6 +44,10 @@ export default defineConfig({
         link: "https://keycapsss.com",
       },
       {
+        text: "Hardware",
+        items: [{ text: "PMW3360 Sensor", link: "/hardware/pmw3360/" }],
+      },
+      {
         text: "Build-Guides",
         items: [
           { text: "3W6", link: "/build-guides/3w6/" },
