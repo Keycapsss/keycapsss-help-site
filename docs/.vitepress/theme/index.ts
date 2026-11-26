@@ -1,7 +1,7 @@
 import { h } from "vue";
 import DefaultTheme from "vitepress/theme";
 import Comentario from "../components/Comentario.vue";
-import { YouTubeEmbed } from "@miletorix/vitepress-youtube-embed";
+import YouTubeEmbed from "../components/YouTubeEmbed.vue";
 import type { Theme } from "vitepress";
 
 import "./custom.css";

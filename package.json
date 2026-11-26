@@ -21,8 +21,5 @@
     "typecheck": "vue-tsc --noEmit",
     "lint:css": "stylelint \"docs/.vitepress/**/*.css\"",
     "check": "npm run lint && npm run typecheck && npm run lint:css && npm run lint:md"
-  },
-  "dependencies": {
-    "@miletorix/vitepress-youtube-embed": "~1.0.3"
   }
 }
