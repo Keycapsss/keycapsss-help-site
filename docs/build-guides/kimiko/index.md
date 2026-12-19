@@ -38,7 +38,7 @@ Part name | Quantity | Remarks | Photo |
 | ------- | -------- | ------- | ----- |
 | Kimiko PCB | 2 pcs | PCB is reversible |
 | Kimiko case | 1 set | 2 solid panels, 2 plates, and screws/spacer |
-| [Pro Micro](https://keycapsss.com/keyboard-parts/parts/79/arduino-pro-micro-atmega32u4-controller) or [Puchi-C](https://keycapsss.com/keyboard-parts/parts/141/Puchi-C-pro-micro-replacement-with-usb-c-and-atmega32u4) | 2 pcs (a mix is possible) | I highly recommend, use [Mill-Max Single Row Socket Headers](https://keycapsss.com/keyboard-parts/parts/100/single-row-socket-headers-pins-mill-max-series-315), or [Spring-loaded pin headers](https://keycapsss.com/keyboard-parts/parts/91/spring-loaded-pin-headers-12-pin-2pcs-conthrough), to make it Hot-swappable. ||
+| [Pro Micro](https://keycapsss.com/RP2040-Pro-Micro-16MB-USB-C/KC10264) or [Puchi-C](https://keycapsss.com/keyboard-parts/parts/141/Puchi-C-pro-micro-replacement-with-usb-c-and-atmega32u4) | 2 pcs (a mix is possible) | I highly recommend, use [Mill-Max Single Row Socket Headers](https://keycapsss.com/keyboard-parts/parts/100/single-row-socket-headers-pins-mill-max-series-315), or [Spring-loaded pin headers](https://keycapsss.com/keyboard-parts/parts/91/spring-loaded-pin-headers-12-pin-2pcs-conthrough), to make it Hot-swappable. ||
 | Key switch (MX) | 58-60 pcs | 60 if you do not install the rotary encoder. 3-Pin and 5-Pin switches are supported.  ||
 | [Kailh MX switch socket](https://keycapsss.com/keyboard-parts/parts/49/kailh-hot-swap-pcb-sockets-10-pcs) | 58-60 pcs |  ||
 | Diodes 1N4148W (SMD SOD-123/SOD-123FL) | 60 pcs |||

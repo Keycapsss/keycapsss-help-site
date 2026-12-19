@@ -23,7 +23,7 @@ Part name | Quantity | Remarks | Photo |
 | ------- | -------- | ------- | ----- |
 | Kimiko PCB | 1 set ||
 | Kimiko case | 1 set | 2 solid panels, 2 with holes for switches (plates) |
-| [Pro Micro](https://keycapsss.com/keyboard-parts/parts/79/arduino-pro-micro-atmega32u4-controller) or [Puchi-C](https://keycapsss.com/keyboard-parts/parts/141/puchi-c-pro-micro-replacement-with-usb-c-and-atmega32u4) | 2 pcs (a mix is possible) | Recommend to  use [Mill-Max Single Row Socket Headers](https://keycapsss.com/keyboard-parts/parts/100/single-row-socket-headers-pins-mill-max-series-315), to make it hot-swappable. ||
+| [Pro Micro](https://keycapsss.com/RP2040-Pro-Micro-16MB-USB-C/KC10264) or [Puchi-C](https://keycapsss.com/keyboard-parts/parts/141/puchi-c-pro-micro-replacement-with-usb-c-and-atmega32u4) | 2 pcs (a mix is possible) | Recommend to  use [Mill-Max Single Row Socket Headers](https://keycapsss.com/keyboard-parts/parts/100/single-row-socket-headers-pins-mill-max-series-315), to make it hot-swappable. ||
 | Key switch (MX) | 58-60 pcs |  ||
 | [Kailh switch socket](https://keycapsss.com/keyboard-parts/parts/49/kailh-hot-swap-pcb-sockets-10-pcs) | 58-60 pcs |  ||
 | Diodes 1N4148W (SMD) | 60 pcs |||
