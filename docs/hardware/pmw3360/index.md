@@ -1,6 +1,6 @@
 # PMW3360 Sensor Breakout Board
 
-Breakout board for the PixArt PMW3360DM-T2QU optical motion sensor, with an on-board 1.9 V regulator and level translation for 3.3 V and 5 V controllers.
+Breakout board for the PixArt PMW3360DM-T2QU optical motion sensor, with an on-board 1.9 V regulator and level translation for controllers with 2.5–5.5 V logic, such as 3.3 V boards (Seeed XIAO RP2040) and 5 V boards (Pro Micro).
 
 ## Specifications
 
@@ -8,6 +8,7 @@ Breakout board for the PixArt PMW3360DM-T2QU optical motion sensor, with an on-b
 | ------------------------ | ------------------------------------------------------------------- |
 | Sensor                   | PixArt PMW3360DM-T2QU                                               |
 | Interface                | SPI, mode 3, 2 MHz maximum                                          |
+| Supply voltage (`VCC`)   | 2.5–5.5 V                                                           |
 | Logic level              | Follows `VCC`                                                       |
 | Motion output            | `MOT`, active low                                                   |
 | Resolution               | Up to 12000 CPI, in steps of 100                                    |
@@ -126,6 +127,27 @@ A reset erases the firmware inside the sensor (SROM). The controller must upload
 | `GND`     | `GND`             | `GND`         |
 | `RES`     | Not connected     | Not connected |
 
+## Firmware
+
+V1.2 requires no firmware change compared with V1.0 and V1.1. Sensor, pinout and SPI mode are the same. The firmware must meet the timing of the [sensor datasheet](/datasheets/PMW3360DM-T2QU-DS-R1.50.pdf) (version 1.50, section 2.3 "AC Electrical Specifications").
+
+| Parameter                               | Value                                       |
+| --------------------------------------- | ------------------------------------------- |
+| SPI clock                               | 2 MHz maximum                               |
+| `SS` low after the data byte of a write | 35 µs minimum                               |
+| Write to the next command               | 180 µs minimum                              |
+| Read, address to data                   | 160 µs minimum                              |
+| After the SROM upload                   | `SS` high, 200 µs wait, then `SROM_ID` read |
+
+| Firmware                                                            | Status                                                                                                                                                    |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| QMK, `pmw3360` pointing device driver                               | Meets the timing. No change required.                                                                                                                     |
+| Arduino library `SunjunKim/PMW3360` and forks (`marcoster/PMW3360`) | 8 MHz SPI clock, 20 µs write hold, 100 µs after a write, 100 µs read delay, `SS` low after the SROM upload. Values must be changed as in the table above. |
+
+With too short write timing, the sensor can miss the write that disables rest mode (`Config2` = `0x00`). The cursor then stops after about 2 s.
+
+On V1.2, `MIS` is released while `SS` is high. The SPI bus can be shared with other devices.
+
 ## Troubleshooting
 
 | Symptom                                           | Possible causes                                                                                                                       |
@@ -133,5 +155,6 @@ A reset erases the firmware inside the sensor (SROM). The controller must upload
 | Sensor is not detected, initialization fails      | Missing or loose connection on `VCC`, `GND`, `MIS` or `SS`. `MIS` and `MOS` swapped. Firmware pin assignment differs from the wiring. |
 | Sensor is detected, cursor does not move          | Lens to surface distance outside 2.2–2.6 mm.                                                                                          |
 | Cursor stops after a signal on `RES`              | The sensor firmware was erased. A controller restart is required.                                                                     |
+| Cursor stops after about 2 s                      | Firmware timing below the [datasheet values](#firmware).                                                                              |
 | Cursor does not move or moves erratically on V1.1 | [Known issue](#v1-1) of V1.1.                                                                                                         |
 
