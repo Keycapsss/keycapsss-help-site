@@ -29,29 +29,31 @@ export function fetchShopProduct(url: unknown): Promise<ShopProduct> {
   return product;
 }
 
-// Network errors happened on GitHub Actions, so retry them and report their cause
-async function fetchPage(url: string, attempts = 3): Promise<Response> {
+// Network errors and timeouts happened on GitHub Actions, so retry them and report their cause.
+// The timeout also covers the body, and is long because image conversion slows down the build.
+async function fetchPage(url: string, attempts = 3): Promise<string> {
   for (let attempt = 1; ; attempt++) {
+    let response: Response;
     try {
-      return await fetch(url, { signal: AbortSignal.timeout(10_000) });
+      response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      if (response.ok) {
+        return await response.text();
+      }
     } catch (error) {
       if (attempt === attempts) {
         const cause = (error as Error).cause as { code?: string; message?: string } | undefined;
-        throw new Error(
-          `Could not load product page ${url} after ${attempts} attempts: ${cause?.code ?? ""} ${cause?.message ?? error}`,
-        );
+        const detail = cause ? `${cause.code ?? ""} ${cause.message}` : String(error);
+        throw new Error(`Could not load product page ${url} after ${attempts} attempts: ${detail}`);
       }
       await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+      continue;
     }
+    throw new Error(`Product page ${url} returned HTTP ${response.status}`);
   }
 }
 
 async function loadProduct(url: string): Promise<ShopProduct> {
-  const response = await fetchPage(url);
-  if (!response.ok) {
-    throw new Error(`Product page ${url} returned HTTP ${response.status}`);
-  }
-  const html = await response.text();
+  const html = await fetchPage(url);
 
   const meta = (property: string): string => {
     const match = html.match(new RegExp(`<meta\\s+property="${property}"\\s+content="([^"]*)"`));
