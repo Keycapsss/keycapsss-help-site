@@ -1,7 +1,76 @@
 /* .vitepress/theme/custom.css */
+
 :root {
   --vp-c-brand-1: #64ff64;
-  --vp-c-brand-2: #0e6104;
+
+  /* Hover color, the default dark green is unreadable in dark mode */
+  --vp-c-brand-2: #3fd43f;
+}
+
+/* Light mode: the brand green is unreadable as text, so it marks text with an underline */
+:root:not(.dark) {
+  --vp-code-color: var(--vp-c-text-1);
+  --vp-code-link-color: var(--vp-c-text-1);
+  --vp-code-link-hover-color: var(--vp-c-text-1);
+}
+
+:root:not(.dark) :is(.custom-block.info, .custom-block.note, .custom-block.tip) code {
+  color: var(--vp-c-text-1);
+}
+
+:root:not(.dark) :is(
+  .vp-doc a:not(:has(img), .comentario-section a),
+  .VPSidebarItem.is-active > .item .link > .text,
+  .VPSidebarItem.is-link > .item > .link:hover .text,
+  .edit-link-button,
+  .pager-link .title,
+  .top-link,
+  .product-card .action
+) {
+  color: var(--vp-c-text-1);
+  text-decoration: underline 3px var(--vp-c-brand-1);
+  text-underline-offset: var(--underline-offset, 4px);
+}
+
+:root:not(.dark) :is(
+  .vp-doc a:hover,
+  .VPSidebarItem > .item .link:hover .text,
+  .edit-link-button:hover,
+  .pager-link:hover .title,
+  .top-link:hover,
+  .product-card:hover .action
+) {
+  --underline-offset: 7px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.dark) :is(
+    .vp-doc a,
+    .VPSidebarItem .text,
+    .edit-link-button,
+    .pager-link .title,
+    .top-link,
+    .product-card .action
+  ) {
+    transition: text-underline-offset 0.2s ease-out;
+  }
+}
+
+/* Less space above the content, the aside keeps the same offset to stay aligned with it */
+@media (min-width: 960px) {
+  .VPContent .VPDoc {
+    padding-top: 32px;
+  }
+}
+
+.VPDoc .aside .aside-container {
+  padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + var(--vp-doc-top-height, 0px) + 32px);
+}
+
+/* Same thickness as the underline above */
+.VPDocAsideOutline .content .outline-marker {
+  left: -2px;
+  width: 3px;
 }
 
 /* Home/page layout also wraps content here */
