@@ -1,3 +1,7 @@
+---
+product: https://keycapsss.com/keyboard-parts/parts/164/kycs-pmw3360-breakout-board-for-pixart-pmw3360-optical-mouse-sensor
+---
+
 # PMW3360 Sensor Breakout Board
 
 Breakout board for the PixArt PMW3360DM-T2QU optical motion sensor, with an on-board 1.9 V regulator and level translation for controllers with 2.5–5.5 V logic, such as 3.3 V boards (Seeed XIAO RP2040) and 5 V boards (Pro Micro).

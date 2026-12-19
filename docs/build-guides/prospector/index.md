@@ -1,4 +1,5 @@
 ---
+product: https://keycapsss.com/Prospector-Kit-ZMK-dongle-with-full-color-LCD-screen/KC10254-STD
 outline: [2, 4]
 ---
 # Prospector ZMK Dongle - Build Guide

@@ -1,3 +1,7 @@
+---
+product: https://keycapsss.com/diy-kits/284/forager-wireless-split-keyboard-kit
+---
+
 # Forager Build Guide
 
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/firstcontributions/first-contributions)

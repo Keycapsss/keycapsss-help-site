@@ -1,3 +1,7 @@
+---
+product: https://keycapsss.com/Plaid-Pad-4x4-Macro-Pad-Numpad-Kit/KC10071-BK
+---
+
 # Build guide for the Plaid-Pad
 
 ## Solder the through hole parts

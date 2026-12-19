@@ -1,3 +1,7 @@
+---
+product: https://keycapsss.com/keyboard-parts/parts/211/glidepoint-cirque-trackpad-tm040040-tm035035
+---
+
 # GlidePoint Cirque Trackpad with Adapter PCB
 
 ## Adapter PCB
