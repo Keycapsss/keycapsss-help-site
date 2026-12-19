@@ -1,8 +1,18 @@
 import { defineConfig } from "vitepress";
+import { imagetools } from "vite-imagetools";
 import { fetchShopProduct } from "./shopProduct";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
+  vite: {
+    plugins: [
+      // Convert all content images to WebP, only on build to keep the dev server fast
+      {
+        ...imagetools({ defaultDirectives: new URLSearchParams({ format: "webp" }) }),
+        apply: "build",
+      },
+    ],
+  },
   vue: {
     template: {
       compilerOptions: {
