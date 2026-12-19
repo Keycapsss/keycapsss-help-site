@@ -1,4 +1,5 @@
 import { defineConfig } from "vitepress";
+import { fetchShopProduct } from "./shopProduct";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -78,5 +79,13 @@ export default defineConfig({
     image: {
       lazyLoading: true,
     },
+  },
+  // Product card from the "product" frontmatter, see components/ProductCard.vue
+  async transformPageData(pageData) {
+    if (pageData.frontmatter.product !== undefined) {
+      pageData.frontmatter.productCard = await fetchShopProduct(
+        pageData.frontmatter.product,
+      );
+    }
   },
 });
