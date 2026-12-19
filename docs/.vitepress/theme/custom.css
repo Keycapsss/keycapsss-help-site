@@ -56,6 +56,15 @@
   }
 }
 
+/* Dark mode: brand green social icons */
+.dark .VPSocialLinks .VPSocialLink {
+  color: var(--vp-c-brand-1);
+}
+
+.dark .VPSocialLinks .VPSocialLink:hover {
+  color: var(--vp-c-brand-2);
+}
+
 /* Less space above the content, the aside keeps the same offset to stay aligned with it */
 @media (min-width: 960px) {
   .VPContent .VPDoc {
