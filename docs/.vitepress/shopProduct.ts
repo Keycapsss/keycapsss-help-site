@@ -29,8 +29,25 @@ export function fetchShopProduct(url: unknown): Promise<ShopProduct> {
   return product;
 }
 
+// Network errors happened on GitHub Actions, so retry them and report their cause
+async function fetchPage(url: string, attempts = 3): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetch(url, { signal: AbortSignal.timeout(10_000) });
+    } catch (error) {
+      if (attempt === attempts) {
+        const cause = (error as Error).cause as { code?: string; message?: string } | undefined;
+        throw new Error(
+          `Could not load product page ${url} after ${attempts} attempts: ${cause?.code ?? ""} ${cause?.message ?? error}`,
+        );
+      }
+      await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+    }
+  }
+}
+
 async function loadProduct(url: string): Promise<ShopProduct> {
-  const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+  const response = await fetchPage(url);
   if (!response.ok) {
     throw new Error(`Product page ${url} returned HTTP ${response.status}`);
   }
